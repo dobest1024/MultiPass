@@ -7,7 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-07-31
+
 ### Added
+- A persistent expand/collapse control for the reading-mode account toolbar.
 - MIT `LICENSE` file.
 - Cross-platform packaging via `electron-builder` (`.dmg`/`.zip`, `.exe`/`.zip`,
   `.AppImage`/`.deb`) and `npm run dist:*` scripts.
@@ -22,6 +25,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Issue and pull-request templates.
 
 ### Changed
+- The collapsed reading header now combines tabs, account status, switching,
+  and the expand control in one compact row.
+- New installations default to Geek Time and Dedao only.
+- Existing installations remove unused legacy default sites while preserving
+  sites that already have accounts.
 - `package.json` now includes repository, homepage, bugs, keywords, engines,
   productName, and build scripts.
 - `prestart` is no longer macOS-only, so `npm start` works on Windows and Linux.
@@ -42,5 +50,6 @@ Initial public release baseline.
 - Usage statistics and activity log.
 - Persistence of preferences, selected site, sidebar state, and window bounds.
 
-[Unreleased]: https://github.com/dobest1024/MultiPass/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/dobest1024/MultiPass/compare/v1.0.1...HEAD
+[1.0.1]: https://github.com/dobest1024/MultiPass/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/dobest1024/MultiPass/releases/tag/v1.0.0

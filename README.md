@@ -57,7 +57,7 @@ The isolation is real, not simulated: every account is backed by a dedicated, pe
 - **Refresh / re-login** — re-authenticate an existing account into the *same* partition without creating a duplicate.
 - **Switching strategies** — manual, random, least-used-first, or least-recently-used-first, with per-account **use caps** and **cooldowns** that auto-skip accounts.
 - **Usage stats & activity log** — see call distribution per account and a running log of switches/logins.
-- **Multiple target sites** — ships with a few defaults; add your own from the sidebar.
+- **Multiple target sites** — starts with Geek Time and Dedao; add your own from the sidebar.
 - **Remembers everything** — strategy, caps, cooldown, selected site, sidebar state, and window bounds persist across launches.
 
 > **Screenshots:** _add captures of the three views (Accounts / Reading / Stats) to `assets/` and reference them here._

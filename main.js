@@ -27,10 +27,11 @@ app.userAgentFallback =
   '(KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36';
 
 const DEFAULT_SITES = [
-  { id: 'dedao', name: '得到', host: 'dedao.cn', url: 'https://www.dedao.cn', loginUrl: 'https://www.dedao.cn/login', initial: '得', color: '#e8503a' },
-  { id: 'deepseek', name: 'DeepSeek', host: 'chat.deepseek.com', url: 'https://chat.deepseek.com', loginUrl: 'https://chat.deepseek.com/sign_in', initial: 'D', color: '#4d6bfe' },
-  { id: 'baidu', name: '百度', host: 'baidu.com', url: 'https://www.baidu.com', loginUrl: 'https://passport.baidu.com/v2/?login', initial: '百', color: '#2932e1' },
+  { id: 'geektime', name: '极客时间', host: 'time.geekbang.org', url: 'https://time.geekbang.org/', loginUrl: 'https://time.geekbang.org/', initial: '极', color: '#f36f21' },
+  { id: 'dedao', name: '得到', host: 'www.dedao.cn', url: 'https://www.dedao.cn/', loginUrl: 'https://www.dedao.cn/login', initial: '得', color: '#e8503a' },
 ];
+const DEFAULT_SITES_VERSION = 2;
+const LEGACY_DEFAULT_SITE_IDS = new Set(['deepseek', 'baidu']);
 
 let store = { sites: [], accounts: [], currentBySite: {}, log: [] };
 
@@ -41,13 +42,40 @@ function loadStore() {
   try {
     store = JSON.parse(fs.readFileSync(dataFile(), 'utf8'));
   } catch (_) {
-    store = { sites: DEFAULT_SITES.slice(), accounts: [], currentBySite: {}, log: [] };
+    store = {
+      sites: DEFAULT_SITES.slice(),
+      accounts: [],
+      currentBySite: {},
+      log: [],
+      defaultSitesVersion: DEFAULT_SITES_VERSION,
+    };
   }
   if (!Array.isArray(store.sites) || !store.sites.length) store.sites = DEFAULT_SITES.slice();
   if (!Array.isArray(store.accounts)) store.accounts = [];
   if (!store.currentBySite || typeof store.currentBySite !== 'object') store.currentBySite = {};
   if (!Array.isArray(store.log)) store.log = [];
+  migrateDefaultSites();
   saveStore();
+}
+
+function migrateDefaultSites() {
+  if (store.defaultSitesVersion === DEFAULT_SITES_VERSION) return;
+
+  const usedSiteIds = new Set(store.accounts.map((account) => account.siteId));
+  store.sites = store.sites.filter((site) => (
+    !LEGACY_DEFAULT_SITE_IDS.has(site.id) || usedSiteIds.has(site.id)
+  ));
+
+  for (const defaultSite of DEFAULT_SITES) {
+    const index = store.sites.findIndex((site) => site.id === defaultSite.id);
+    if (index === -1) store.sites.push({ ...defaultSite });
+    else store.sites[index] = { ...store.sites[index], ...defaultSite };
+  }
+
+  for (const siteId of LEGACY_DEFAULT_SITE_IDS) {
+    if (!store.sites.some((site) => site.id === siteId)) delete store.currentBySite[siteId];
+  }
+  store.defaultSitesVersion = DEFAULT_SITES_VERSION;
 }
 
 function saveStore() {

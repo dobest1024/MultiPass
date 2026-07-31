@@ -24,6 +24,7 @@
     limit: 20, // per-account use cap (0 = unlimited) — gates auto-switch
     cooldown: 30, // minutes; a recently used account is "cooling down"
     sidebarOpen: true,
+    readControlsCollapsed: true,
     addingSite: false,
     modalOpen: false,
     captured: false,
@@ -127,6 +128,7 @@
       if (typeof p.limit === 'number') ui.limit = p.limit;
       if (typeof p.cooldown === 'number') ui.cooldown = p.cooldown;
       if (typeof p.sidebarOpen === 'boolean') ui.sidebarOpen = p.sidebarOpen;
+      if (typeof p.readControlsCollapsed === 'boolean') ui.readControlsCollapsed = p.readControlsCollapsed;
       ui._lastSite = p.selectedSiteId || null;
     } catch (_) {}
   }
@@ -134,7 +136,8 @@
     try {
       localStorage.setItem(PREF_KEY, JSON.stringify({
         strategy: ui.strategy, limit: ui.limit, cooldown: ui.cooldown,
-        sidebarOpen: ui.sidebarOpen, selectedSiteId: ui.selectedSiteId,
+        sidebarOpen: ui.sidebarOpen, readControlsCollapsed: ui.readControlsCollapsed,
+        selectedSiteId: ui.selectedSiteId,
       }));
     } catch (_) {}
   }
@@ -515,6 +518,7 @@
 
   // ----- Reading view (chrome updated per-render; webview kept stable) ----
   function readSwitchBarHtml() {
+    if (ui.readControlsCollapsed) return '';
     const cur = current();
     const options = accts()
       .map((a) => `<option value="${a.id}"${a.id === currentId() ? ' selected' : ''}>${esc(a.name)} · ${a.uses} 次 · ${esc(statusMap[displayStatus(a)].label)}</option>`)
@@ -523,24 +527,38 @@
     const badge = statusMap[curStatus];
     return `
     <div class="mp-reading-toolbar">
-      <span style="font-size:12px;color:var(--color-ink-3);">当前账号</span>
-      <select data-act="pickAccount" style="height:44px;border:1px solid var(--color-rule);border-radius:8px;padding:0 12px;font-size:13px;font-weight:500;background:var(--color-paper);min-width:190px;color:var(--color-ink);">
-        ${options || '<option>（无账号）</option>'}
-      </select>
-      <button class="mp-primary" data-act="nextAccount">下一个账号</button>
-      <div style="display:flex;align-items:center;gap:8px;margin-left:4px;">
-        <span style="font-size:12px;color:var(--color-ink-3);">策略</span>
-        <select data-act="pickStrategy" style="height:44px;border:1px solid var(--color-rule);border-radius:8px;padding:0 12px;font-size:12.5px;background:var(--color-paper);color:var(--color-ink);">
+      <div id="readingSwitchControls" class="mp-reading-controls">
+        <label class="mp-reading-field">
+          <span>当前账号</span>
+          <select data-act="pickAccount">
+            ${options || '<option>（无账号）</option>'}
+          </select>
+        </label>
+        <label class="mp-reading-field">
+          <span>策略</span>
+          <select data-act="pickStrategy">
           <option value="manual"${ui.strategy === 'manual' ? ' selected' : ''}>手动选择</option>
           <option value="random"${ui.strategy === 'random' ? ' selected' : ''}>随机切换</option>
           <option value="least"${ui.strategy === 'least' ? ' selected' : ''}>按次数（少的优先）</option>
           <option value="time"${ui.strategy === 'time' ? ' selected' : ''}>按时间（久未用优先）</option>
-        </select>
+          </select>
+        </label>
       </div>
-      <div style="margin-left:auto;display:flex;align-items:center;gap:8px;background:${badge.bg};border:1px solid color-mix(in oklch, ${badge.c} 26%, transparent);border-radius:999px;padding:4px 12px;">
-        <span style="width:7px;height:7px;border-radius:50%;background:${curStatus === 'valid' ? 'var(--color-success)' : badge.c};"></span>
-        <span style="font-size:12px;color:${badge.c};font-weight:500;">${esc(cur ? cur.name : '—')} · ${esc(badge.label)}</span>
+      <button class="mp-primary mp-reading-next" data-act="nextAccount"${cur ? '' : ' disabled aria-disabled="true"'}>下一个账号</button>
+      <div class="mp-reading-status" style="--status-color:${badge.c};--status-bg:${badge.bg}">
+        <span class="mp-reading-status-dot" aria-hidden="true"></span>
+        <span>${esc(cur ? cur.name : '—')} · ${esc(badge.label)}</span>
       </div>
+      <button
+        class="mp-reading-toggle"
+        data-act="toggleReadControls"
+        aria-controls="readTop"
+        aria-expanded="true"
+        title="收起账号控制"
+      >
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 10.25 8 5.75l4.5 4.5"/></svg>
+        <span>收起</span>
+      </button>
     </div>`;
   }
 
@@ -566,10 +584,18 @@
 
   // ----- Reading tabs (browser-like: new-window requests become tabs) -----
   function readTabsHtml() {
-    if (!readTabs.length) return '';
+    const cur = current();
+    const curStatus = cur ? displayStatus(cur) : 'expired';
+    const badge = statusMap[curStatus];
+    const strategyLabel = {
+      manual: '手动',
+      random: '随机',
+      least: '按次数',
+      time: '按时间',
+    }[ui.strategy];
     const tabs = readTabs.map((t) => {
       const active = t.id === activeTabId;
-      const tabStyle = { display: 'flex', alignItems: 'center', gap: '8px', width: '176px', flex: '0 0 auto', padding: '8px', borderRadius: '9px 9px 0 0', cursor: 'pointer', fontSize: '12.5px', background: active ? 'var(--color-panel)' : 'var(--color-paper-3)', color: active ? 'var(--color-ink)' : 'var(--color-ink-2)', border: '1px solid var(--color-rule)', borderBottom: active ? '1px solid var(--color-panel)' : '1px solid var(--color-rule)' };
+      const tabStyle = { display: 'flex', alignItems: 'center', gap: 'var(--space-2xs)', width: '176px', flex: '0 0 auto', padding: 'var(--space-3xs) var(--space-2xs)', borderRadius: 'var(--radius-md) var(--radius-md) 0 0', cursor: 'pointer', fontSize: 'var(--text-md)', background: active ? 'var(--color-panel)' : 'var(--color-paper-3)', color: active ? 'var(--color-ink)' : 'var(--color-ink-2)', border: 'var(--rule-thin) solid var(--color-rule)', borderBottom: active ? 'var(--rule-thin) solid var(--color-panel)' : 'var(--rule-thin) solid var(--color-rule)' };
       const icon = t.loading
         ? '<span class="mp-spin" style="flex:0 0 auto;"></span>'
         : (t.favicon
@@ -582,7 +608,35 @@
         <button data-act="closeTab" data-id="${t.id}" title="关闭标签" class="mp-tabclose" aria-label="关闭标签">✕</button>
       </div>`;
     }).join('');
-    return `<div class="mp-tabstrip">${tabs}<button data-act="newTab" title="新建标签 (⌘T)" class="mp-tabadd">＋</button></div>`;
+    const compactControls = ui.readControlsCollapsed
+      ? `
+      <div class="mp-reading-tab-actions">
+        <div class="mp-reading-summary" style="--status-color:${badge.c}">
+          <span class="mp-reading-status-dot" aria-hidden="true"></span>
+          <strong>${esc(cur ? cur.name : '暂无账号')}</strong>
+          <span>· ${esc(badge.label)}</span>
+          <span class="mp-reading-summary-strategy">${esc(strategyLabel)}</span>
+        </div>
+        <button class="mp-primary mp-reading-next" data-act="nextAccount"${cur ? '' : ' disabled aria-disabled="true"'}>下一个</button>
+        <button
+          class="mp-reading-toggle"
+          data-act="toggleReadControls"
+          aria-controls="readTop"
+          aria-expanded="false"
+          title="展开账号控制"
+        >
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 10.25 8 5.75l4.5 4.5"/></svg>
+          <span>展开</span>
+        </button>
+      </div>`
+      : '';
+    return `
+    <div class="mp-tabstrip">
+      <div class="mp-tabstrip-scroll">
+        ${tabs}<button data-act="newTab" title="新建标签 (⌘T)" class="mp-tabadd"${cur ? '' : ' disabled aria-disabled="true"'}>＋</button>
+      </div>
+      ${compactControls}
+    </div>`;
   }
 
   const READ_SKELETON = `
@@ -878,7 +932,9 @@
   //  Render orchestration
   // ==================================================================
   function render() {
-    document.getElementById('titlebar').innerHTML = titlebarHtml();
+    const titlebar = document.getElementById('titlebar');
+    titlebar.className = ui.view === 'reading' ? 'is-reading' : '';
+    titlebar.innerHTML = titlebarHtml();
     document.getElementById('sidebar').innerHTML = sidebarHtml();
     renderMain();
     renderModal();
@@ -887,6 +943,12 @@
   // ----- Events ----------------------------------------------------------
   const handlers = {
     toggleSidebar: () => { ui.sidebarOpen = !ui.sidebarOpen; savePrefs(); render(); },
+    toggleReadControls: () => {
+      ui.readControlsCollapsed = !ui.readControlsCollapsed;
+      savePrefs();
+      paintSwitchBar();
+      paintTabs();
+    },
     goAccounts: () => { ui.view = 'accounts'; render(); },
     goReading: () => { ui.view = 'reading'; render(); },
     goStats: () => { ui.view = 'stats'; render(); },

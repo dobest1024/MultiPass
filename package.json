@@ -1,7 +1,7 @@
 {
   "name": "multipass",
   "productName": "MultiPass",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "A desktop multi-account browser: manage and instantly switch between multiple accounts on the same website, each isolated in its own persistent cookie partition.",
   "main": "main.js",
   "author": {

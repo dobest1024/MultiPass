@@ -1,5 +1,5 @@
 /* Hallmark · genre: modern-minimal · tone: technical-utilitarian · macrostructure: Workbench · theme: Cobalt · anchor hue: cobalt · designed-as-app · contrast: pass (40–41) · slop: pass (42–49) */
-/* Hallmark · pre-emit critique: P5 H4 E5 S5 R5 V4 */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V4 */
 
 * { box-sizing: border-box; }
 
@@ -87,6 +87,8 @@ a:hover { color: var(--color-accent-hover); }
 
 /* Application shell */
 #titlebar { flex: 0 0 52px; min-width: 0; }
+#titlebar.is-reading { flex-basis: 44px; }
+#titlebar.is-reading .mp-titlebar { height: 44px; }
 .body { flex: 1; display: flex; min-width: 0; min-height: 0; }
 #sidebar {
   display: flex;
@@ -467,12 +469,21 @@ webview { display: inline-flex; width: 100%; height: 100%; border: 0; }
 
 .mp-tabstrip {
   display: flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0 var(--space-2xs);
+  overflow: hidden;
+  background: var(--color-paper);
+}
+.mp-tabstrip-scroll {
+  min-width: 0;
+  display: flex;
+  align-self: stretch;
   align-items: flex-end;
   gap: var(--space-3xs);
-  min-height: 36px;
-  padding: var(--space-2xs) var(--space-xs) 0;
+  flex: 1;
+  padding-top: var(--space-3xs);
   overflow-x: auto;
-  background: var(--color-paper);
 }
 .mp-read-tab {
   transition:
@@ -482,7 +493,7 @@ webview { display: inline-flex; width: 100%; height: 100%; border: 0; }
 }
 .mp-read-tab:hover { color: var(--color-ink) !important; background: var(--color-paper-2) !important; }
 .mp-read-tab.is-active:hover { background: var(--color-panel) !important; }
-.mp-tabstrip::-webkit-scrollbar { height: 0; }
+.mp-tabstrip-scroll::-webkit-scrollbar { height: 0; }
 .mp-favicon { width: 14px; height: 14px; flex: 0 0 auto; border-radius: 2px; object-fit: cover; }
 .mp-tabclose {
   flex: 0 0 auto;
@@ -520,22 +531,171 @@ webview { display: inline-flex; width: 100%; height: 100%; border: 0; }
   border-bottom: var(--rule-thin) solid var(--color-rule);
 }
 .mp-reading-toolbar {
+  height: 52px;
+  flex: 0 0 52px;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  padding: var(--space-2xs) var(--space-sm);
+  overflow: hidden;
+  background: var(--color-panel);
+  border-bottom: var(--rule-thin) solid var(--color-rule);
+}
+.mp-reading-controls {
   min-width: 0;
   display: flex;
   align-items: center;
   gap: var(--space-xs);
-  padding: var(--space-xs) var(--space-md);
-  overflow-x: auto;
-  background: var(--color-panel);
-  border-bottom: var(--rule-thin) solid var(--color-rule);
+}
+.mp-reading-field {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  color: var(--color-ink-3);
+  font-size: var(--text-sm);
+  white-space: nowrap;
 }
 .mp-reading-toolbar select {
-  height: 44px;
+  height: 36px;
+  min-width: 176px;
   max-width: 240px;
+  padding-inline: var(--space-2xs);
   color: var(--color-ink);
   background: var(--color-paper);
   border: var(--rule-thin) solid var(--color-rule);
   border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+  outline: 2px solid transparent;
+  outline-offset: 1px;
+}
+.mp-reading-field:last-child select { min-width: 164px; }
+.mp-reading-toolbar select:hover { background: var(--color-paper-2); }
+.mp-reading-toolbar select:focus-visible {
+  outline-color: var(--color-focus);
+  border-color: var(--color-ink-3);
+}
+.mp-reading-next {
+  min-height: 36px;
+  height: 36px;
+  flex: 0 0 auto;
+}
+.mp-reading-status {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  margin-inline-start: auto;
+  padding: var(--space-3xs) var(--space-xs);
+  overflow: hidden;
+  color: var(--status-color);
+  background: var(--status-bg);
+  border: var(--rule-thin) solid color-mix(in oklch, var(--status-color) 26%, transparent);
+  border-radius: var(--radius-pill);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  white-space: nowrap;
+}
+.mp-reading-status > :last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mp-reading-status-dot {
+  width: 7px;
+  height: 7px;
+  flex: 0 0 7px;
+  background: var(--status-color);
+  border-radius: var(--radius-pill);
+}
+.mp-reading-toggle {
+  min-width: 58px;
+  height: 32px;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3xs);
+  padding: 0 var(--space-2xs);
+  color: var(--color-ink-2);
+  background: transparent;
+  border: var(--rule-thin) solid transparent;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: var(--text-sm);
+  white-space: nowrap;
+}
+.mp-reading-toggle:hover { color: var(--color-ink); background: var(--color-paper-2); }
+.mp-reading-toggle svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.5;
+  transition: transform var(--dur-short) var(--ease-in-out);
+}
+.mp-reading-tab-actions {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3xs);
+  flex: 0 1 auto;
+  padding-inline-start: var(--space-2xs);
+}
+.mp-reading-summary {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3xs);
+  overflow: hidden;
+  color: var(--color-ink-3);
+  font-size: var(--text-sm);
+  white-space: nowrap;
+}
+.mp-reading-summary strong {
+  overflow: hidden;
+  color: var(--color-ink);
+  font-weight: 600;
+  text-overflow: ellipsis;
+}
+.mp-reading-summary-strategy {
+  margin-inline-start: var(--space-2xs);
+  padding-inline-start: var(--space-2xs);
+  color: var(--color-ink-3);
+  border-inline-start: var(--rule-thin) solid var(--color-rule);
+}
+.mp-reading-tab-actions .mp-reading-next {
+  min-height: 28px;
+  height: 28px;
+  padding-inline: var(--space-2xs);
+}
+.mp-reading-tab-actions .mp-reading-toggle { height: 28px; }
+.mp-reading-tab-actions .mp-reading-toggle svg { transform: rotate(180deg); }
+
+@media (max-width: 1100px) {
+  .mp-reading-field > span,
+  .mp-reading-status { display: none; }
+  .mp-reading-controls { gap: var(--space-2xs); }
+  .mp-reading-toolbar select { min-width: 148px; }
+  .mp-reading-field:last-child select { min-width: 148px; }
+}
+
+@media (max-width: 768px) {
+  .mp-reading-summary,
+  .mp-reading-summary-strategy { display: none; }
+  .mp-reading-toolbar {
+    height: auto;
+    flex-basis: auto;
+    flex-wrap: wrap;
+  }
+  .mp-reading-toolbar .mp-reading-controls {
+    flex: 1 1 100%;
+    order: 2;
+  }
+  .mp-reading-toolbar select { min-width: 0; max-width: none; width: 100%; }
+  .mp-reading-field { flex: 1; }
 }
 .mp-navbtn {
   width: 24px;
