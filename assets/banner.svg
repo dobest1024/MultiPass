@@ -1,0 +1,28 @@
+<svg width="960" height="240" viewBox="0 0 960 240" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="MultiPass — multi-account browser">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="960" y2="240" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0b1020"/>
+      <stop offset="1" stop-color="#131a33"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#4d6bfe"/>
+      <stop offset="1" stop-color="#0a84ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="240" rx="20" fill="url(#bg)"/>
+
+  <!-- three overlapping cards = three isolated account partitions -->
+  <g transform="translate(64 74)">
+    <rect x="36" y="18" width="120" height="88" rx="14" fill="#e8503a" opacity="0.85"/>
+    <rect x="18" y="9" width="120" height="88" rx="14" fill="#7c3aed" opacity="0.9"/>
+    <rect x="0" y="0" width="120" height="88" rx="14" fill="url(#accent)"/>
+    <circle cx="30" cy="30" r="12" fill="#ffffff" opacity="0.95"/>
+    <rect x="52" y="24" width="52" height="8" rx="4" fill="#ffffff" opacity="0.9"/>
+    <rect x="18" y="52" width="84" height="7" rx="3.5" fill="#ffffff" opacity="0.55"/>
+    <rect x="18" y="66" width="60" height="7" rx="3.5" fill="#ffffff" opacity="0.4"/>
+  </g>
+
+  <text x="270" y="112" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="52" font-weight="700" fill="#ffffff">MultiPass</text>
+  <text x="272" y="150" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#9aa4c4">One website, many accounts — each in its own cookie partition.</text>
+  <text x="272" y="182" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="16" font-weight="500" fill="#4d6bfe">多账号浏览器 · 独立分区隔离 · 一键切换</text>
+</svg>

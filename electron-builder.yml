@@ -1,0 +1,46 @@
+appId: com.multipass.app
+productName: MultiPass
+copyright: Copyright © 2026 MultiPass contributors
+artifactName: ${productName}-${version}-${os}-${arch}.${ext}
+
+directories:
+  output: dist
+  buildResources: build
+
+# Only ship what the app actually needs at runtime.
+files:
+  - main.js
+  - preload.js
+  - app.js
+  - index.html
+  - tokens.css
+  - styles.css
+  - assets/**/*
+  - package.json
+
+mac:
+  category: public.app-category.productivity
+  icon: assets/icon.png
+  target:
+    - dmg
+    - zip
+  # Unsigned, ad-hoc build for open-source distribution. Contributors who want
+  # a notarized build can supply their own signing identity.
+  identity: null
+
+win:
+  icon: assets/icon.png
+  target:
+    - nsis
+    - zip
+
+linux:
+  icon: assets/icon.png
+  category: Network
+  target:
+    - AppImage
+    - deb
+
+# Auto-update wiring is intentionally omitted (YAGNI) — enable it here when a
+# release server exists.
+publish: null

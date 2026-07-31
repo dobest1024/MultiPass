@@ -1,0 +1,50 @@
+{
+  "name": "multipass",
+  "productName": "MultiPass",
+  "version": "1.0.0",
+  "description": "A desktop multi-account browser: manage and instantly switch between multiple accounts on the same website, each isolated in its own persistent cookie partition.",
+  "main": "main.js",
+  "author": "MultiPass contributors",
+  "license": "MIT",
+  "homepage": "https://github.com/dobest1024/MultiPass#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/dobest1024/MultiPass.git"
+  },
+  "bugs": {
+    "url": "https://github.com/dobest1024/MultiPass/issues"
+  },
+  "keywords": [
+    "electron",
+    "multi-account",
+    "account-switcher",
+    "browser",
+    "cookie-isolation",
+    "session-partition",
+    "webview",
+    "desktop-app",
+    "productivity"
+  ],
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "prestart": "node scripts/prestart.js",
+    "start": "electron .",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "check": "node --check main.js && node --check preload.js && node --check app.js",
+    "dist": "electron-builder",
+    "dist:mac": "electron-builder --mac",
+    "dist:win": "electron-builder --win",
+    "dist:linux": "electron-builder --linux",
+    "pack": "electron-builder --dir",
+    "fix-electron": "node node_modules/electron/install.js && xattr -cr node_modules/electron/dist/Electron.app && codesign --force --deep --sign - node_modules/electron/dist/Electron.app"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.0.0",
+    "electron": "^43.2.0",
+    "electron-builder": "^26.15.3",
+    "eslint": "^10.8.0"
+  }
+}

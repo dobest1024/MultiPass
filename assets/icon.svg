@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-labelledby="title desc">
+  <title id="title">MultiPass app icon</title>
+  <desc id="desc">Two isolated account cards passing through one shared portal.</desc>
+  <defs>
+    <clipPath id="app-shape">
+      <rect x="64" y="64" width="896" height="896" rx="224"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#app-shape)">
+    <rect x="64" y="64" width="896" height="896" fill="#3157e8"/>
+    <path d="M416 128h192c88.4 0 160 71.6 160 160v448c0 88.4-71.6 160-160 160H416c-88.4 0-160-71.6-160-160V288c0-88.4 71.6-160 160-160Z" fill="#17203b"/>
+    <path d="M128 288h496c35.3 0 64 28.7 64 64v136H192c-35.3 0-64-28.7-64-64V288Z" fill="#f8faff"/>
+    <circle cx="240" cy="388" r="44" fill="#3157e8"/>
+    <path d="M320 352h256c17.7 0 32 14.3 32 32s-14.3 32-32 32H320c-17.7 0-32-14.3-32-32s14.3-32 32-32Z" fill="#cbd6ff"/>
+    <path d="M336 536h496c35.3 0 64 28.7 64 64v136H400c-35.3 0-64-28.7-64-64V536Z" fill="#f8faff"/>
+    <circle cx="448" cy="636" r="44" fill="#3157e8"/>
+    <path d="M528 600h256c17.7 0 32 14.3 32 32s-14.3 32-32 32H528c-17.7 0-32-14.3-32-32s14.3-32 32-32Z" fill="#cbd6ff"/>
+    <path d="M688 288v200h-64V288h64ZM400 536v200h-64V536h64Z" fill="#79a8ff"/>
+  </g>
+</svg>
