@@ -4,7 +4,10 @@
   "version": "1.0.0",
   "description": "A desktop multi-account browser: manage and instantly switch between multiple accounts on the same website, each isolated in its own persistent cookie partition.",
   "main": "main.js",
-  "author": "MultiPass contributors",
+  "author": {
+    "name": "dobest1024",
+    "email": "dobest1024@users.noreply.github.com"
+  },
   "license": "MIT",
   "homepage": "https://github.com/dobest1024/MultiPass#readme",
   "repository": {
